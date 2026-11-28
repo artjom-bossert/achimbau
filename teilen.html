@@ -254,11 +254,11 @@ function stackBar(parts,total){
 }
 function rangePlot(rows){
   const W=1200,rowH=32,labelW=170,top=6,h=top+rows.length*rowH+30;
-  const max=Math.max(1,...rows.flatMap(r=>[r.mx,r.bis])); const sx=v=>labelW+v/max*(W-labelW-20);
+  const max=Math.max(1,...rows.flatMap(r=>[r.mx,r.bis||0,r.von||0])); const sx=v=>labelW+v/max*(W-labelW-20);
   let s="";
   for(let t=0;t<=4;t++){ const v=max*t/4, x=sx(v); s+=`<line x1="${x}" x2="${x}" y1="${top}" y2="${h-24}" stroke="${DCOL.grid}"/>`+tx(x,h-8,F0.format(v/1000)+" T€",`text-anchor="middle" class="ax"`); }
   rows.forEach((r,k)=>{ const y=top+k*rowH+rowH/2;
-    const tip=esc(`${r.l}\nMarkt Min ${e0(r.mn)} · Max ${e0(r.mx)} · Ø Bayreuth ${e0(r.bt)}\nUnser Preis ${e0(r.von)} · mit Provision ${e0(r.bis)}`);
+    const tip=esc(`${r.l}\nMarkt Min ${e0(r.mn)} · Max ${e0(r.mx)} · Ø Bayreuth ${e0(r.bt)}\nUnser Preis ${e0(r.von)}`+(r.bis?` · mit Provision ${e0(r.bis)}`:""));
     s+=`<g data-tip="${tip}" class="hov"><rect x="0" y="${y-rowH/2}" width="${W}" height="${rowH}" fill="transparent"/>`+
       tx(labelW-10,y+4,esc(r.l),`text-anchor="end" class="lab"`)+
       `<line x1="${sx(r.mn)}" x2="${sx(r.mx)}" y1="${y}" y2="${y}" stroke="#D3DFDA" stroke-width="6" stroke-linecap="round"/>`+
@@ -488,7 +488,7 @@ function build(){
       `<div class="tw"><table id="t"></table></div>`+(P.inp?`<div class="actions"><button class="pri" id="mk">Antwort-Link erstellen</button><button id="ed_on">✎ Liste bearbeiten</button><button id="x_save">Speichern</button><button id="x_pdf">PDF herunterladen</button><button id="x_xls">Excel herunterladen</button><button id="x_json">JSON herunterladen</button><button id="x_load">JSON laden</button><span class="dn" id="x_msg" style="align-self:center"></span></div>`:`<div class="actions"><button id="x_pdf">PDF herunterladen</button><button id="x_xls">Excel herunterladen</button><button id="x_json">JSON herunterladen</button><span class="dn" id="x_msg" style="align-self:center"></span></div>`),"flow");
   if(sec.liste&&P.inp) h+=card("s_sum","","Ihre Summen je Gewerk",`<div class="tw"><table id="sumt" class="sumt"></table></div><p class="dn" id="sum_note"></p>`,"flow");
   if(sec.liste&&P.inp) h+=`<div id="reply" class="card"><h2><i>02</i>Ihr Antwort-Link</h2><p>Bitte diesen Link an Achim Bau schicken. Er enthält nur Ihre Preise, Bemerkungen und Änderungen an der Liste.</p><textarea readonly id="rl"></textarea><div class="actions" style="margin-top:0"><button class="pri" id="cp">Link kopieren</button><a class="btn" id="mail" href="#">Per E-Mail senden</a></div></div>`;
-  if(sec.ueb&&P.ueb) h+=card("s_ueb","","Summen je Gewerk",barsH(P.ueb.map(([l,v])=>({l,v})).sort((a,b)=>b.v-a.v),{labelW:170})+`<p class="dn">${sec.ref==="bis"?"Preise inkl. Provision":"Unsere Preise"}, netto, nur Fest-Positionen.</p>`);
+  if(sec.ueb&&P.ueb) h+=card("s_ueb","","Summen je Gewerk",barsH(P.ueb.map(([l,v])=>({l,v})).sort((a,b)=>b.v-a.v),{labelW:170})+`<p class="dn">Unsere Preise, netto, nur Fest-Positionen.</p>`);
   const ch=[];
   if(sec.A&&C.LK!=null){ const prov=provOf(T,4), gew=T[4]-prov-C.LK-C.SK; ch.push(card("c_a","A","Wohin der Endpreis geht",stackBar([{l:"Lohnkosten",v:C.LK,c:DCOL.lohn},{l:"Sonstige Kosten",v:C.SK,c:DCOL.sonst},{l:"Provision",v:prov,c:DCOL.prov},{l:"Gewinn",v:Math.max(0,gew),c:DCOL.gew}],T[4]),"wide")); }
   if(sec.B&&C.LK!=null){ const PAN=["Min","Max","Ø Bayreuth","Unser Preis","Mit Provision"]; ch.push(card("c_b","B","Gewinn je Preisansatz",barsH([0,1,2,3,4].map(j=>{ const gj=T[j]-provOf(T,j)-C.LK-C.SK; return {l:PAN[j],v:gj,hi:j>=3,c:gj<0?"#A9B4B0":(j>=3?DCOL.bar:DCOL.barSoft),tip:"Einnahmen "+e0(T[j])}; }),{labelW:120}))); }
