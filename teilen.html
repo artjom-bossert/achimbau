@@ -61,6 +61,17 @@ tr.gh td:first-child{color:var(--acc2)}
 tr.sub td{font-weight:600;background:#FAFCFB;border-bottom:1px solid #E6EFEA}
 tr.tot td{background:var(--mint);font-weight:600;font-size:14.5px}
 tr.opt td.name{color:var(--muted);font-style:italic}
+#t input.ce{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font:inherit;font-size:13px;background:#fff;color:var(--ink);width:100%;min-width:60px;box-sizing:border-box}
+#t input.ce:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,94,78,.12)}
+#t input.cn{min-width:320px}#t input.cu{width:70px}#t input.cq{width:84px;text-align:right}#t input.ck{width:260px;font-weight:500}
+.cerow,.ctools{display:flex;align-items:center;gap:8px}.cerow{min-width:470px}#t.ced td.name{max-width:none}.cerow .cb,.ctools .cb{flex:none;font-style:normal}
+.cb{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:500;cursor:pointer;color:var(--acc2);white-space:nowrap}
+.cb:hover{border-color:var(--acc);color:var(--acc)}.cb.del:hover{border-color:var(--red);color:var(--red)}
+tr.strk td{color:var(--muted)}tr.strk td:not(.name):not(.you),tr.strk .nm,tr.strk input.cn{text-decoration:line-through}
+.tg{display:inline-block;margin-left:7px;font-size:11px;font-style:normal;padding:1px 8px;border-radius:999px;background:#EAF2FB;color:#2F5D8A;vertical-align:1px;text-decoration:none}
+.tg.nw{background:#E3F1EA;color:#2E5E4E}.tg.x{background:#F6E7E5;color:#9A3B31}
+tr.addcat td{padding:12px 10px;background:none;border:none}
+.edhint{margin:-4px 0 14px;font-size:12.5px;color:var(--muted)}
 tr.qhide{display:none}
 tbody tr[data-i]:hover td{background:#F5FAF7}
 td input{width:110px;border-radius:8px;padding:5px 9px;background:#fff;border-color:var(--inb)}
@@ -99,7 +110,7 @@ textarea{width:100%;min-height:90px;font:12px/1.4 ui-monospace,Menlo,monospace;b
   html,body{background:#EEF4F1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:11.5px}
   header{position:static;backdrop-filter:none;background:none;padding:0 0 10px}
-  .search,.actions,#reply,.steps,.tlhead .btn,.tip{display:none!important}
+  .search,.actions,#reply,.steps,tr.addcat,.cb,.tlhead .btn,.tip{display:none!important}
   main{padding:0;max-width:none}
   .card{backdrop-filter:none;box-shadow:none;background:#fff;border:1px solid #E1EAE5;padding:14px 16px;margin-bottom:12px;break-inside:avoid;border-radius:16px}
   .card.flow{break-inside:auto}
@@ -472,9 +483,9 @@ function build(){
   let h=heroHTML();
   if(sec.tl) h+=card("s_tl","G","Projektablauf",`<p class="dn" style="margin-top:0">Startdatum eintragen, alle Termine rechnen sich neu. Nur Arbeitstage Mo–Fr ohne Feiertage in Bayern.</p><div id="d_tl"></div>`);
   if(sec.liste) h+=card("s_liste","01","Leistungsliste"+(USP()&&P.inp?" mit Preisvergleich":P.inp?" zum Ausfüllen":""),(P.inp?`<div class="card hero" style="box-shadow:none;margin-bottom:16px"><div class="steps"><span><b>1</b>In der blauen Spalte Ihren Preis je Einheit eintragen, ganz rechts bei Bedarf eine Bemerkung</span><span><b>2</b>Name eintragen</span><span><b>3</b>Antwort-Link erstellen und an uns schicken</span></div>
-      <div class="who" style="margin:0"><label>Ihr Name / Firma<input id="who" placeholder="z. B. Max Muster, Muster GmbH" autocomplete="organization"></label><div class="dn" id="cnt"></div></div></div>`:"")+
-      `<div class="tw"><table id="t"></table></div>`+(P.inp?`<div class="actions"><button class="pri" id="mk">Antwort-Link erstellen</button><button id="x_save">Speichern</button><button id="x_pdf">PDF herunterladen</button><button id="x_xls">Excel herunterladen</button><button id="x_json">JSON herunterladen</button><button id="x_load">JSON laden</button><span class="dn" id="x_msg" style="align-self:center"></span></div>`:`<div class="actions"><button id="x_pdf">PDF herunterladen</button><button id="x_xls">Excel herunterladen</button><button id="x_json">JSON herunterladen</button><span class="dn" id="x_msg" style="align-self:center"></span></div>`),"flow");
-  if(sec.liste&&P.inp) h+=`<div id="reply" class="card"><h2><i>02</i>Ihr Antwort-Link</h2><p>Bitte diesen Link an Achim Bau schicken. Er enthält nur Ihre eingetragenen Preise.</p><textarea readonly id="rl"></textarea><div class="actions" style="margin-top:0"><button class="pri" id="cp">Link kopieren</button><a class="btn" id="mail" href="#">Per E-Mail senden</a></div></div>`;
+      <p class="edhint">Fehlt etwas oder stimmt eine Menge nicht? Über „✎ Liste bearbeiten“ können Sie Positionen ändern oder streichen und neue Kategorien mit Positionen ergänzen.</p><div class="who" style="margin:0"><label>Ihr Name / Firma<input id="who" placeholder="z. B. Max Muster, Muster GmbH" autocomplete="organization"></label><div class="dn" id="cnt"></div></div></div>`:"")+
+      `<div class="tw"><table id="t"></table></div>`+(P.inp?`<div class="actions"><button class="pri" id="mk">Antwort-Link erstellen</button><button id="ed_on">✎ Liste bearbeiten</button><button id="x_save">Speichern</button><button id="x_pdf">PDF herunterladen</button><button id="x_xls">Excel herunterladen</button><button id="x_json">JSON herunterladen</button><button id="x_load">JSON laden</button><span class="dn" id="x_msg" style="align-self:center"></span></div>`:`<div class="actions"><button id="x_pdf">PDF herunterladen</button><button id="x_xls">Excel herunterladen</button><button id="x_json">JSON herunterladen</button><span class="dn" id="x_msg" style="align-self:center"></span></div>`),"flow");
+  if(sec.liste&&P.inp) h+=`<div id="reply" class="card"><h2><i>02</i>Ihr Antwort-Link</h2><p>Bitte diesen Link an Achim Bau schicken. Er enthält nur Ihre Preise, Bemerkungen und Änderungen an der Liste.</p><textarea readonly id="rl"></textarea><div class="actions" style="margin-top:0"><button class="pri" id="cp">Link kopieren</button><a class="btn" id="mail" href="#">Per E-Mail senden</a></div></div>`;
   if(sec.ueb&&P.ueb) h+=card("s_ueb","","Summen je Gewerk",barsH(P.ueb.map(([l,v])=>({l,v})).sort((a,b)=>b.v-a.v),{labelW:170})+`<p class="dn">${sec.ref==="bis"?"Preise inkl. Provision":"Unsere Preise"}, netto, nur Fest-Positionen.</p>`);
   const ch=[];
   if(sec.A&&C.LK!=null){ const prov=provOf(T,4), gew=T[4]-prov-C.LK-C.SK; ch.push(card("c_a","A","Wohin der Endpreis geht",stackBar([{l:"Lohnkosten",v:C.LK,c:DCOL.lohn},{l:"Sonstige Kosten",v:C.SK,c:DCOL.sonst},{l:"Provision",v:prov,c:DCOL.prov},{l:"Gewinn",v:Math.max(0,gew),c:DCOL.gew}],T[4]),"wide")); }
@@ -498,23 +509,56 @@ function kpiTL(){ const a=document.getElementById("k_fin"); if(!a) return; const
 document.addEventListener("change",e=>{ if(e.target.dataset&&e.target.dataset.tl) setTimeout(kpiTL,0); });
 document.addEventListener("click",e=>{ if(e.target.closest('[data-tl="reset"]')){ S.tl=JSON.parse(JSON.stringify(P.tl||{start:"",ph:{}})); persist(); renderTL(); kpiTL(); } },true);
 const USP=()=>P.r&&P.r.some(r=>r[6]!=null);
+let ED=false;
+const RID=i=>isNaN(+i)?String(i):+i;
 function render(){
-  const cols=P.c, isGP=id=>/^g[0-4]$/.test(id), inp=P.inp, us=USP();
-  let h=`<thead><tr><th>Nr</th><th>Leistung</th>${P.art?"<th>Art</th>":""}${P.einheit?"<th>Einheit</th>":""}${P.menge?'<th class="n">Menge</th>':""}${cols.map(c=>`<th class="n">${esc(c[1])}</th>`).join("")}${us?`<th class="n us">${esc(P.refName)}</th><th class="n us">Unser Gesamtpreis</th>`:""}${inp?`<th class="n you">Ihr Preis €/E</th><th class="n you">Ihr Gesamtpreis</th>${us?'<th class="n you">Abweichung</th>':""}<th class="you bm">Ihre Bemerkung</th>`:""}</tr></thead><tbody>`;
-  const nc=2+(P.art?1:0)+(P.einheit?1:0)+(P.menge?1:0), extra=(us?2:0)+(inp?(us?4:3):0);
+  const cols=P.c, isGP=id=>/^g[0-4]$/.test(id), inp=P.inp, us=USP(), shU=P.einheit||ED||hasEd(), shQ=P.menge||ED||hasEd();
+  let h=`<thead><tr><th>Nr</th><th>Leistung</th>${P.art?"<th>Art</th>":""}${shU?"<th>Einheit</th>":""}${shQ?'<th class="n">Menge</th>':""}${cols.map(c=>`<th class="n">${esc(c[1])}</th>`).join("")}${us?`<th class="n us">${esc(P.refName)}</th><th class="n us">Unser Gesamtpreis</th>`:""}${inp?`<th class="n you">Ihr Preis €/E</th><th class="n you">Ihr Gesamtpreis</th>${us?'<th class="n you">Abweichung</th>':""}<th class="you bm">Ihre Bemerkung</th>`:""}</tr></thead><tbody>`;
+  const nc=2+(P.art?1:0)+(shU?1:0)+(shQ?1:0), extra=(us?2:0)+(inp?(us?4:3):0), span=nc-1+cols.length+extra;
   const sumC=(rs,j)=>rs.filter(r=>r[5]).reduce((a,r)=>a+(r[7+j]||0),0);
-  P.o.forEach((g,gi)=>{ const rs=P.r.filter(r=>r[1]===gi); if(!rs.length) return;
-    h+=`<tr class="gh" data-g="${gi}"><td>${String(gi+1).padStart(2,"0")}</td><td colspan="${nc-1+cols.length+extra}">${esc(g)}</td></tr>`;
-    rs.forEach((r,k)=>{ const [i,,n,u,q,fest,rp]=r, vals=r.slice(7);
-      h+=`<tr class="${fest?"":"opt"}" data-i="${i}" data-g="${gi}"><td style="color:var(--muted)">${gi+1}.${k+1}</td><td class="name">${esc(n)}</td>${P.art?`<td>${fest?"Fest":"Optional"}</td>`:""}${P.einheit?`<td>${esc(u)}</td>`:""}${P.menge?`<td class="n">${F2.format(q).replace(/,00$/,"")}</td>`:""}`+
+  P.o.forEach((g,gi)=>{ const rs=P.r.filter(r=>r[1]===gi), own=ST.k.includes(g); if(!rs.length&&!(inp&&own)) return;
+    const gt=ED?`<div class="ctools">${own?`<input class="ce ck" data-ek="${esc(g)}" value="${esc(g)}">`:`<span>${esc(g)}</span>`}<button class="cb" data-ea="${gi}">+ Position</button>${own?`<button class="cb del" data-ekx="${esc(g)}">Kategorie entfernen</button>`:""}</div>`:esc(g)+(own?'<span class="tg nw">neu</span>':"");
+    h+=`<tr class="gh" data-g="${gi}"><td>${String(gi+1).padStart(2,"0")}</td><td colspan="${span}">${gt}</td></tr>`;
+    rs.forEach((r,k)=>{ const [i,,n,u,q,fest,rp]=r, vals=r.slice(7), tag=r.x?'<span class="tg x">gestrichen</span>':r.nw?'<span class="tg nw">neu</span>':r.ed?'<span class="tg">geändert</span>':"";
+      const nameC=ED?`<div class="cerow"><input class="ce cn" data-en="${i}" value="${esc(n)}"><button class="cb${r.nw?" del":""}" data-cx="${i}">${r.nw?"Entfernen":r.x?"Wiederherstellen":"Streichen"}</button></div>`:`<span class="nm">${esc(n)}</span>`+tag;
+      h+=`<tr class="${fest?"":"opt"}${r.x?" strk":""}" data-i="${i}" data-g="${gi}"><td style="color:var(--muted)">${gi+1}.${k+1}</td><td class="name">${nameC}</td>${P.art?`<td>${r.x?"Gestrichen":fest?"Fest":"Optional"}</td>`:""}${shU?`<td>${ED?`<input class="ce cu" data-eu="${i}" value="${esc(u||"")}">`:esc(u||"")}</td>`:""}${shQ?`<td class="n">${ED?`<input class="ce cq" data-eq="${i}" inputmode="decimal" value="${F2.format(q||0).replace(/,00$/,"")}">`:F2.format(q||0).replace(/,00$/,"")}</td>`:""}`+
          cols.map((c,j)=>`<td class="${c[0]==="note"?"":"n"}">${vals[j]==null?"":c[0]==="note"?esc(vals[j]):F2.format(vals[j])}</td>`).join("")+
-         (us?`<td class="n us"><b>${F2.format(rp)}</b></td><td class="n us">${F2.format(R2(q*rp))}</td>`:"")+
+         (us?`<td class="n us">${rp==null?"":`<b>${F2.format(rp)}</b>`}</td><td class="n us">${rp==null?"":F2.format(R2(q*rp))}</td>`:"")+
          (inp?`<td class="n you"><input data-i="${i}" inputmode="decimal" value="${ST.p[i]!=null?F2.format(ST.p[i]):""}"></td><td class="n you" data-gp="${i}"></td>${us?`<td class="n you" data-d="${i}"></td>`:""}<td class="you bm"><textarea data-bm="${i}" rows="1" placeholder="Bemerkung …">${esc((ST.b||{})[i]||"")}</textarea></td>`:"")+`</tr>`; });
-    h+=`<tr class="sub" data-g="${gi}"><td></td><td colspan="${nc-1}">Summe ${esc(g)} (nur Fest)</td>${cols.map((c,j)=>`<td class="n">${isGP(c[0])?F0.format(sumC(rs,j))+" €":""}</td>`).join("")}${us?`<td class="us"></td><td class="n us">${F0.format(rs.filter(r=>r[5]).reduce((a,r)=>a+R2(r[4]*r[6]),0))} €</td>`:""}${inp?`<td class="you"></td><td class="n you" data-sg="${gi}"></td>${us?`<td class="n you" data-sd="${gi}"></td>`:""}<td class="you"></td>`:""}</tr>`;
+    if(rs.length) h+=`<tr class="sub" data-g="${gi}"><td></td><td colspan="${nc-1}">Summe ${esc(g)} (nur Fest)</td>${cols.map((c,j)=>`<td class="n">${isGP(c[0])?F0.format(sumC(rs,j))+" €":""}</td>`).join("")}${us?`<td class="us"></td><td class="n us">${F0.format(rs.filter(r=>r[5]&&r[6]!=null).reduce((a,r)=>a+R2(r[4]*r[6]),0))} €</td>`:""}${inp?`<td class="you"></td><td class="n you" data-sg="${gi}"></td>${us?`<td class="n you" data-sd="${gi}"></td>`:""}<td class="you"></td>`:""}</tr>`;
   });
-  h+=`<tr class="tot"><td></td><td colspan="${nc-1}">GESAMTSUMME netto (nur Fest)</td>${cols.map((c,j)=>`<td class="n">${isGP(c[0])?F0.format(sumC(P.r,j))+" €":""}</td>`).join("")}${us?`<td class="us"></td><td class="n us">${F0.format(P.r.filter(r=>r[5]).reduce((a,r)=>a+R2(r[4]*r[6]),0))} €</td>`:""}${inp?`<td class="you"></td><td class="n you" id="gt"></td>${us?'<td class="n you" id="gd"></td>':""}<td class="you"></td>`:""}</tr>`;
-  document.getElementById("t").innerHTML=h+"</tbody>"; if(inp) upd(); applySearch();
+  h+=`<tr class="tot"><td></td><td colspan="${nc-1}">GESAMTSUMME netto (nur Fest)</td>${cols.map((c,j)=>`<td class="n">${isGP(c[0])?F0.format(sumC(P.r,j))+" €":""}</td>`).join("")}${us?`<td class="us"></td><td class="n us">${F0.format(P.r.filter(r=>r[5]&&r[6]!=null).reduce((a,r)=>a+R2(r[4]*r[6]),0))} €</td>`:""}${inp?`<td class="you"></td><td class="n you" id="gt"></td>${us?'<td class="n you" id="gd"></td>':""}<td class="you"></td>`:""}</tr>`;
+  if(inp) h+=`<tr class="addcat"><td></td><td colspan="${span}"><div class="ctools"><button class="cb" id="ek_add">+ Kategorie hinzufügen</button>${ED?"":`<button class="cb" data-edon="1">✎ Liste bearbeiten</button>`}</div></td></tr>`;
+  const tb=document.getElementById("t"); tb.classList.toggle("ced",ED); tb.innerHTML=h+"</tbody>"; if(inp) upd(); applySearch();
 }
+// ---------- Kunde bearbeitet die Liste: Änderungen (ST.e), neue Positionen (ST.n), neue Kategorien (ST.k)
+const hasEd=()=>!!(ST.n&&ST.n.length||ST.e&&Object.keys(ST.e).length);
+function eff(){ const o=[...P.o0,...ST.k.filter(k=>!P.o0.includes(k))], nc=(P.c||[]).length; P.o=o;
+  P.r=P.r0.map(r=>{ const e=ST.e[r[0]]; if(!e) return r; const x=r.slice(); if(e.n!=null) x[2]=e.n; if(e.u!=null) x[3]=e.u; if(e.q!=null) x[4]=e.q; if(e.x){ x[5]=0; x.x=1; } x.ed=1; return x; });
+  ST.n.forEach(nr=>{ const gi=o.indexOf(nr.g); if(gi<0) return; const row=[nr.id,gi,nr.n,nr.u,nr.q||0,1,null,...new Array(nc).fill(null)]; row.nw=1; P.r.push(row); }); }
+const uCat=(base,skip)=>{ let n=base,k=2; while(P.o.some(x=>x===n&&x!==skip)) n=base+" ("+(k++)+")"; return n; };
+function newRow(g){ ST.nc=(ST.nc||0)+1; const id="n"+ST.nc; ST.n.push({id,g,n:"Neue Position",u:"Stk",q:1}); persist(); eff(); return id; }
+function clean(id){ if(ST.e[id]&&!Object.keys(ST.e[id]).length) delete ST.e[id]; }
+function setEd(on){ ED=on; const b=document.getElementById("ed_on"); if(b){ b.textContent=on?"✓ Bearbeiten fertig":"✎ Liste bearbeiten"; b.classList.toggle("pri",on); } }
+function focusSel(sel){ const el=document.querySelector(sel); if(el){ el.focus(); el.select(); el.scrollIntoView({block:"center"}); } }
+function edDone(){ persist(); eff(); render(); }
+document.addEventListener("click",e=>{ const t=e.target.closest("button"); if(!t) return; const d=t.dataset;
+  if(t.id==="ed_on"||d.edon){ setEd(!ED); render(); if(ED){ const s=document.getElementById("s_liste"); if(s) s.scrollIntoView({behavior:"smooth"}); } return; }
+  if(t.id==="ek_add"){ const nm=uCat("Neue Kategorie"); ST.k.push(nm); newRow(nm); setEd(true); render(); focusSel(`[data-ek="${CSS.escape(nm)}"]`); return; }
+  if(d.ea!==undefined){ const id=newRow(P.o[+d.ea]); render(); focusSel(`[data-en="${id}"]`); return; }
+  if(d.cx!==undefined){ const id=RID(d.cx), nw=ST.n.find(r=>r.id===id);
+    if(nw){ ST.n=ST.n.filter(r=>r!==nw); delete ST.p[id]; if(ST.b) delete ST.b[id]; } else { const e0=ST.e[id]||(ST.e[id]={}); if(e0.x) delete e0.x; else e0.x=1; clean(id); }
+    edDone(); return; }
+  if(d.ekx!==undefined){ const g=d.ekx; if(!t.dataset.arm){ t.dataset.arm=1; t.textContent="Wirklich entfernen?"; return; }
+    ST.k=ST.k.filter(x=>x!==g); ST.n.filter(r=>r.g===g).forEach(r=>{ delete ST.p[r.id]; if(ST.b) delete ST.b[r.id]; }); ST.n=ST.n.filter(r=>r.g!==g); edDone(); return; } });
+document.addEventListener("change",e=>{ const d=e.target.dataset; if(!d) return;
+  const f=d.en!==undefined?["n","en"]:d.eu!==undefined?["u","eu"]:d.eq!==undefined?["q","eq"]:null;
+  if(f){ const id=RID(d[f[1]]); let v=e.target.value.trim().slice(0,f[0]==="u"?20:200);
+    if(f[0]==="q"){ v=parse(v); if(v==null||v<0) v=0; e.target.value=F2.format(v).replace(/,00$/,""); } else if(!v){ v=f[0]==="n"?"Position":"Stk"; e.target.value=v; }
+    const nw=ST.n.find(r=>r.id===id);
+    if(nw) nw[f[0]]=v; else { const o=P.r0.find(r=>r[0]===id), oi={n:2,u:3,q:4}[f[0]], e0=ST.e[id]||(ST.e[id]={}); if(o&&(o[oi]===v||(f[0]==="q"&&Math.abs((o[oi]||0)-v)<1e-9))) delete e0[f[0]]; else e0[f[0]]=v; clean(id); }
+    persist(); eff(); upd(); return; }
+  if(d.ek!==undefined){ const old=d.ek; let v=e.target.value.trim().slice(0,120)||old; if(v!==old){ v=uCat(v,old); ST.k=ST.k.map(x=>x===old?v:x); ST.n.forEach(r=>{ if(r.g===old) r.g=v; }); } edDone(); } });
 const dpc=(a,b)=>b>0?(a/b-1):null, fdp=v=>v==null?"":(v>0?"+":"")+nf(1).format(v*100)+" %";
 function upd(){ let tot=0,ours=0,cnt=0,done=0; const sg={},so={};
   P.r.forEach(r=>{ const [i,gi,,,q,fest,rp]=r, p=ST.p[i], td=document.querySelector(`[data-gp="${i}"]`), dd=document.querySelector(`[data-d="${i}"]`);
@@ -526,7 +570,7 @@ function upd(){ let tot=0,ours=0,cnt=0,done=0; const sg={},so={};
   const c=document.getElementById("cnt"); if(c) c.textContent=`${done} von ${P.r.length} Positionen ausgefüllt`+(cnt?` · Ihre Summe ${F0.format(tot)} €`+(USP()?` gegenüber unseren ${F0.format(ours)} € (gleiche Positionen)`:""):"");
   persist(); }
 function applySearch(){ const t=(document.getElementById("q").value||"").trim().toLowerCase(), tb=document.querySelector("#t tbody"); if(!tb) return; const hit={};
-  tb.querySelectorAll("tr[data-i]").forEach(tr=>{ const r=P.r.find(x=>x[0]===+tr.dataset.i); const ok=!t||(r[2]+" "+P.o[r[1]]).toLowerCase().includes(t); tr.classList.toggle("qhide",!ok); if(ok) hit[tr.dataset.g]=1; });
+  tb.querySelectorAll("tr[data-i]").forEach(tr=>{ const r=P.r.find(x=>String(x[0])===tr.dataset.i); if(!r) return; const ok=!t||(r[2]+" "+P.o[r[1]]).toLowerCase().includes(t); tr.classList.toggle("qhide",!ok); if(ok) hit[tr.dataset.g]=1; });
   tb.querySelectorAll("tr.gh,tr.sub").forEach(tr=>tr.classList.toggle("qhide",!!t&&!hit[tr.dataset.g])); }
 document.addEventListener("input",e=>{ if(e.target.id==="q"){ applySearch(); const s=document.getElementById("s_liste"); if(e.target.value.trim()&&s&&s.getBoundingClientRect().top>innerHeight*.6) s.scrollIntoView({behavior:"smooth"}); }
   if(e.target.dataset.i!==undefined){ const v=parse(e.target.value); if(v===null) delete ST.p[e.target.dataset.i]; else ST.p[e.target.dataset.i]=v; upd(); }
@@ -540,17 +584,17 @@ function loadJs(f){ return new Promise((res,rej)=>{ if(document.querySelector(`s
 const xName=ext=>("Preisabfrage_"+P.t+(ST.who.trim()?"_"+ST.who.trim():"")+"_"+new Date().toISOString().slice(0,10)).replace(/[^\wäöüÄÖÜß.-]+/g,"_")+"."+ext;
 function xMsg(m){ const e=document.getElementById("x_msg"); if(e) e.textContent=m; }
 function dl(name,blob){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); }
-function expRows(){ const us=USP(), head=["Nr","Leistung",...(P.einheit?["Einheit"]:[]),...(P.menge?["Menge"]:[]),...P.c.map(c=>c[1]),...(us?[P.refName,"Unser Gesamtpreis"]:[]),"Ihr Preis €/E","Ihr Gesamtpreis","Ihre Bemerkung"], body=[]; let tot=0;
+function expRows(){ const us=USP(), shU=P.einheit||hasEd(), shQ=P.menge||hasEd(), head=["Nr","Leistung",...(shU?["Einheit"]:[]),...(shQ?["Menge"]:[]),...P.c.map(c=>c[1]),...(us?[P.refName,"Unser Gesamtpreis"]:[]),"Ihr Preis €/E","Ihr Gesamtpreis","Ihre Bemerkung"], body=[]; let tot=0;
   P.o.forEach((g,gi)=>{ const rs=P.r.filter(r=>r[1]===gi); if(!rs.length) return; body.push({g:String(gi+1).padStart(2,"0")+" "+g}); let sg=0;
     rs.forEach((r,k)=>{ const [i,,n,u,q,fest,rp]=r, p=ST.p[i], gp=p!=null?R2(q*p):null; if(fest&&gp) sg+=gp;
-      body.push({r:[`${gi+1}.${k+1}`,n+(fest?"":" (optional)"),...(P.einheit?[u]:[]),...(P.menge?[q]:[]),...r.slice(7),...(us?[rp,R2(q*rp)]:[]),p??null,gp,(ST.b||{})[i]||""]}); });
+      body.push({r:[`${gi+1}.${k+1}`,n+(r.x?" (gestrichen)":r.nw?" (neu)":fest?"":" (optional)")+(r.ed&&!r.x?" (geändert)":""),...(shU?[u]:[]),...(shQ?[q]:[]),...r.slice(7),...(us?[rp,rp==null?null:R2(q*rp)]:[]),p??null,gp,(ST.b||{})[i]||""]}); });
     body.push({s:"Summe "+g+" (nur Fest)",v:R2(sg)}); tot+=sg; });
   return {head,body,tot:R2(tot)}; }
 function xJson(){ const o={art:"Preisabfrage Achim Bau",projekt:P.t,ort:P.ort||"",name:ST.who,stand:new Date().toISOString(),link:P.lid||"",
-    positionen:P.r.map(r=>({id:r[0],gewerk:P.o[r[1]],leistung:r[2],einheit:r[3],menge:r[4],ihr_preis:ST.p[r[0]]??null,ihr_gesamtpreis:ST.p[r[0]]!=null?R2(r[4]*ST.p[r[0]]):null,bemerkung:(ST.b||{})[r[0]]||""})),p:ST.p,b:ST.b||{}};
+    positionen:P.r.map(r=>({id:r[0],gewerk:P.o[r[1]],leistung:r[2],einheit:r[3],menge:r[4],status:r.x?"gestrichen":r.nw?"neu":r.ed?"geändert":"",ihr_preis:ST.p[r[0]]??null,ihr_gesamtpreis:ST.p[r[0]]!=null?R2(r[4]*ST.p[r[0]]):null,bemerkung:(ST.b||{})[r[0]]||""})),p:ST.p,b:ST.b||{},e:ST.e,n:ST.n,k:ST.k,nc:ST.nc||0};
   dl(xName("json"),new Blob([JSON.stringify(o,null,1)],{type:"application/json"})); xMsg("JSON heruntergeladen."); }
 function xLoad(){ const i=document.createElement("input"); i.type="file"; i.accept=".json,application/json";
-  i.onchange=()=>{ const f=i.files[0]; if(!f) return; f.text().then(tx=>{ try{ const o=JSON.parse(tx); if(!o.p) throw 0; ST.p={}; Object.entries(o.p).forEach(([k,v])=>{ if(typeof v==="number") ST.p[k]=v; }); ST.b=o.b||{}; if(o.name) ST.who=o.name; persist(); render(); const w=document.getElementById("who"); if(w) w.value=ST.who; xMsg("Stand geladen."); }catch(e){ xMsg("Die Datei passt nicht zu dieser Preisabfrage."); } }); };
+  i.onchange=()=>{ const f=i.files[0]; if(!f) return; f.text().then(tx=>{ try{ const o=JSON.parse(tx); if(!o.p) throw 0; ST.p={}; Object.entries(o.p).forEach(([k,v])=>{ if(typeof v==="number") ST.p[k]=v; }); ST.b=o.b||{}; ST.e=o.e||{}; ST.n=Array.isArray(o.n)?o.n:[]; ST.k=Array.isArray(o.k)?o.k:[]; ST.nc=o.nc||ST.n.length; if(o.name) ST.who=o.name; persist(); eff(); render(); const w=document.getElementById("who"); if(w) w.value=ST.who; xMsg("Stand geladen."); }catch(e){ xMsg("Die Datei passt nicht zu dieser Preisabfrage."); } }); };
   i.click(); }
 async function xXls(){ xMsg("Excel wird erstellt …"); try{ await loadJs("xlsx.full.min.js"); }catch(e){ xMsg("Excel konnte nicht geladen werden (Internet nötig)."); return; }
   const {head,body,tot}=expRows(), aoa=[["Preisabfrage "+P.t+(P.ort?" · "+P.ort:"")],["Name / Firma: "+(ST.who||""),"","Stand: "+new Date().toLocaleDateString("de-DE")],[],head], nH=head.length, ip=head.indexOf("Ihr Preis €/E");
@@ -576,10 +620,11 @@ async function xPdf(){ xMsg("PDF wird erstellt …"); try{ await loadJs("jspdf.u
 document.addEventListener("click",e=>{ const id=e.target.id; if(id==="x_json") xJson(); else if(id==="x_load") xLoad(); else if(id==="x_xls") xXls(); else if(id==="x_pdf") xPdf(); else if(id==="x_save"){ persist(); xMsg("Gespeichert. Ihre Eingaben bleiben in diesem Browser."); } });
 function wire(){
   document.getElementById("who").value=ST.who||"";
-  document.getElementById("mk").onclick=async()=>{ const p=Object.entries(ST.p).map(([i,v])=>[+i,v]), bm=Object.entries(ST.b||{}).filter(([i,v])=>v&&v.trim()).map(([i,v])=>[+i,v.trim()]);
-    if(!p.length&&!bm.length){ alert("Bitte zuerst mindestens einen Preis oder eine Bemerkung eintragen."); return; }
+  document.getElementById("mk").onclick=async()=>{ const p=Object.entries(ST.p).map(([i,v])=>[RID(i),v]), bm=Object.entries(ST.b||{}).filter(([i,v])=>v&&v.trim()).map(([i,v])=>[RID(i),v.trim()]),
+      ed=Object.entries(ST.e).filter(([i,v])=>Object.keys(v).length).map(([i,v])=>[+i,v]), ad=ST.n.map(r=>[r.id,r.g,r.n,r.u,r.q]);
+    if(!p.length&&!bm.length&&!ed.length&&!ad.length){ alert("Bitte zuerst mindestens einen Preis, eine Bemerkung oder eine Änderung eintragen."); return; }
     if(!ST.who.trim()){ document.getElementById("who").focus(); alert("Bitte noch Ihren Namen oder Ihre Firma eintragen."); return; }
-    const url=location.href.split("#")[0].replace(/teilen\.html$/,"")+"#antwort="+await pack({v:1,n:ST.who.trim(),ts:new Date().toLocaleString("de-DE"),p,b:bm,lid:P.lid||""});
+    const url=location.href.split("#")[0].replace(/teilen\.html$/,"")+"#antwort="+await pack({v:1,n:ST.who.trim(),ts:new Date().toLocaleString("de-DE"),p,b:bm,...(ed.length?{e:ed}:{}),...(ad.length?{a:ad,k:ST.k.filter(k=>ST.n.some(r=>r.g===k))}:{}),lid:P.lid||""});
     document.getElementById("rl").value=url; document.getElementById("reply").style.display="block";
     document.getElementById("mail").href="mailto:?subject="+encodeURIComponent("Preise Itzgrund 12 – "+ST.who.trim())+"&body="+encodeURIComponent("Hallo,\n\nhier meine Preise zur Leistungsliste Itzgrund 12:\n"+url+"\n\nViele Grüße\n"+ST.who.trim());
     document.getElementById("reply").scrollIntoView({behavior:"smooth"}); };
@@ -598,7 +643,7 @@ window.addEventListener("beforeprint",fit); window.addEventListener("afterprint"
   if(P.v===1){ P={v:2,t:P.t,d:P.d,o:P.o,sec:{liste:1,inp:1,ref:"von"},g:{},C:{TOT:[0,0,0,0,0],SUB:{},WV:0},c:P.c.filter(c=>c[0]!=="von"),r:P.r.map(r=>{ const vi=P.c.findIndex(c=>c[0]==="von"); const vals=r.slice(6); return [...r.slice(0,6),vi>=0?vals[vi]:0,...vals.filter((v,j)=>j!==vi)]; }),art:P.art,menge:P.menge,einheit:P.einheit,inp:1,refName:"Unser Preis €/E"}; }
   KEYS="preisabfrage_"+m[1].slice(-24);
   try{ const s=JSON.parse(localStorage.getItem(KEYS)); if(s&&s.p) ST=s; }catch(e){}
-  S.g=P.g||{}; C=P.C||{}; DATA.order=P.o||[]; window.GPH=P.gph||{}; P.inp=P.sec.liste?P.inp:0;
+  S.g=P.g||{}; C=P.C||{}; DATA.order=P.o||[]; ST.e=ST.e||{}; ST.n=ST.n||[]; ST.k=ST.k||[]; P.r0=P.r||[]; P.o0=P.o||[]; eff(); window.GPH=P.gph||{}; P.inp=P.sec.liste?P.inp:0;
   if(P.ih) Object.entries(P.ih).forEach(([x,[ih,n,soll]])=>{ if(C.SUB[x]){ C.SUB[x].ih=ih; C.SUB[x].ihn=n; C.SUB[x].ihSoll=soll; } });
   S.tl=ST.tl||(P.tl?JSON.parse(JSON.stringify(P.tl)):null);
   document.getElementById("subt").textContent=`${P.t} · ${P.ort||""} · netto, nur Lohn`;
